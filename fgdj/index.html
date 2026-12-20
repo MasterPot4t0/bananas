@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Bananas</title>
+    <link rel='stylesheet' href='main.css'>
+</head>
+<body>
+<h2>Choose an option</h2>
+
+<input type="radio" name="variable" value="NN">
+<label>Números naturais</label><br>
+
+<input type="radio" name="variable" value="NP">
+<label>Números pares</label><br>
+
+<input type="radio" name="variable" value="NI">
+<label>Números ímpares</label><br>
+
+<input type="radio" name="variable" value="Multiplos">
+<label>Múltiplos de 3</label><br>
+
+<input type="radio" name="variable" value="Divisores">
+<label>Divisores de 12</label><br>
+
+<input type="radio" name="variable" value="Fatorial">
+<label>Fatorial</label><br>
+
+<input type="number" name="nr" value="number" id="nr">
+<label>Select a number:</label><br><br>
+
+<button onclick="showChoice()">Submit</button>
+
+<p id="result"></p>
+
+<script>
+function showChoice() {
+
+    let selected = document.querySelector(
+        'input[name="variable"]:checked'
+    );
+
+    let nr = document.getElementById("nr").valueAsNumber;
+
+    let a = 1
+    let b = 2
+    let fatorial = 1
+
+    document.getElementById("result").innerHTML = "";
+
+    switch (selected.value) {
+
+    case "NN":
+        // números naturais
+        while (a <= nr){
+            document.getElementById("result").innerHTML += a + "<br>";
+            a++;
+        }
+
+        break;
+
+    case "NP":
+        // números pares
+        while (b <= nr){
+            document.getElementById("result").innerHTML += b + "<br>";
+            b = b+2;
+        }
+        break;
+
+    case "NI":
+        // números impares
+        while (a <= nr){
+            document.getElementById("result").innerHTML += a + "<br>";
+            a = a+2;
+        }
+        break;
+    
+    case "Multiplos":
+        // múltiplos de 3
+        while (a <= nr){
+            let c= a*3
+            document.getElementById("result").innerHTML += c + "<br>";
+            a++;
+        }
+        break;
+    
+    case "Divisores":
+        // divisores de 12
+        document.getElementById("result").innerHTML += "1, 2, 3, 4, 6 e 12"
+
+        break;
+    
+    case "Fatorial":
+        // fatoriais
+        while (a <= nr){
+            fatorial = fatorial*a
+            document.getElementById("result").innerHTML += fatorial + "<br>";
+            a++;
+        }
+        break;
+}
+}
+</script>
+</body>
+</html>
